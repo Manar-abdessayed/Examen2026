@@ -1,0 +1,56 @@
+<div *ngIf="book" class="details-wrapper">
+  <button routerLink="/" class="btn-back">← Retour à la liste</button>
+
+  <div class="details-container">
+    <div class="book-header">
+      <h1 class="book-main-title">{{ book.title }}</h1>
+      <p *ngIf="book.subtitle" class="book-subtitle">{{ book.subtitle }}</p>
+    </div>
+
+    <div class="book-content">
+      <aside class="book-image-section">
+        <div class="book-image-wrapper">
+          <img *ngIf="book.covers" 
+               [src]="'https://covers.openlibrary.org/b/id/' + book.covers[0] + '-L.jpg'" 
+               alt="Couverture de {{ book.title }}"
+               class="book-cover">
+          
+          <div *ngIf="!book.covers" class="no-image">
+            <span class="no-image-icon">📚</span>
+            <p>Pas d'image disponible</p>
+          </div>
+        </div>
+      </aside>
+
+      <article class="book-details-section">
+        <div class="info-group">
+          <h3 class="info-label">📅 Informations</h3>
+          <div class="info-items">
+            <div class="info-item" *ngIf="book.created?.value">
+              <span class="info-key">Date de création :</span>
+              <span class="info-value">{{ book.created.value | date:'longDate' }}</span>
+            </div>
+            <div class="info-item" *ngIf="book.last_modified?.value">
+              <span class="info-key">Dernière modification :</span>
+              <span class="info-value">{{ book.last_modified.value | date:'longDate' }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="description-group">
+          <h3 class="info-label">📖 Description</h3>
+          <p class="description-text">
+            {{ book.description?.value || book.description || 'Aucune description disponible pour ce livre.' }}
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!book" class="loading">
+  <div class="loading-spinner">
+    <span class="spinner"></span>
+    <p>Chargement des détails du livre...</p>
+  </div>
+</div>

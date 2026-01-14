@@ -1,0 +1,40 @@
+<div class="search-wrapper">
+  <div class="search-container">
+    <div class="search-header">
+      <h3 class="search-title">🔍 Recherche avancée</h3>
+      <p class="search-subtitle">Trouvez vos livres en quelques clics</p>
+    </div>
+
+    <div class="search-groups">
+      <div class="search-group">
+        <div class="input-wrapper">
+          <input type="text" 
+                 class="search-input" 
+                 placeholder="Titre du livre..." 
+                 #titleInput
+                 aria-label="Recherche par titre">
+          <span class="input-icon">📖</span>
+        </div>
+        <button class="btn-search btn-primary" (click)="onSearchTitle(titleInput.value)">
+          Rechercher par Titre
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="search-group">
+        <div class="input-wrapper">
+          <input type="number" 
+                 class="search-input" 
+                 placeholder="Année de publication..." 
+                 #yearInput
+                 aria-label="Recherche par année">
+          <span class="input-icon">📅</span>
+        </div>
+        <button class="btn-search btn-secondary" (click)="onSearchYear(yearInput.value)">
+          Rechercher par Année
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
